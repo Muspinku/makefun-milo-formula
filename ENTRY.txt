@@ -1,0 +1,8 @@
+MILO FORMULA--per scene: [MILO_DNA]+[ACTION]+[LANTERN_DNA]+[LIGHT]+[LOOK].
+MILO_DNA--paste verbatim EVERY scene: "Milo, scruffy ginger tabby, notched left-ear tip, white diamond chest, emerald eyes, frayed navy scarf wrapped 2x, wet fur." Turnaround, --cref [URL] --cw 100, seed 428910.
+LANTERN_DNA: "brass lantern, hexagonal beveled glass, warm amber orb repelling rain."
+LOOK: Laika/Pixar stop-motion 3D, 35mm anamorphic f/1.8, teal-amber; slate->70/30->amber; slow linear cam.
+CHAIN: MJ v6.1/Flux.1 --sref -> Kling 1.6 Pro I2V, CFG 0.45, motion 3/10, 5s, 24fps, start/end lock -> Topaz 4K -> DaVinci Kodak 2383.
+SCENES: 1 rainy street: shivers under awning. 2 flicker: spots glow. 3 downpour: trots through puddles. 4 touch: nose to brass, light flares. 5 glow: curled in gold dome, rain outside.
+SOUND: rain bed -20dB nonstop; 174Hz hum; piano+cello 72bpm D minor->F major; foley wet paws/brass clink.
+QC: frame-check drift>5% redo; V2V denoise 0.22 inpaint. Neg: morph, extra limbs, fast cam.

@@ -1,15 +1,17 @@
-// Milo Animation Formula — make.fun program/v1 entry.
+// Milo Animation Formula — make.fun program/v1 entry (v2: merged Google-AI strategy playbook).
 // Writes the scene-locked formula for "Milo the Orange Cat and the Rain Lantern"
 // to /output/entry.txt. Gate: UTF-8, 1-1000 chars, not only whitespace.
 // Deterministic: no network, no randomness, no input files.
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const ENTRY = `MILO FORMULA — per scene: [CHAR-LOCK]+[SCENE]+[CAMERA]+[SOUND-LOCK].
-CHAR-LOCK — paste verbatim EVERY scene, never paraphrase: "Milo, small ginger tabby kitten, round face, big amber eyes, white chest, pink nose, short legs, head:body 1:1.5, 3D Pixar fur." Same ref image, seed 42, model/version all scenes; reject differing frames.
-SCENES: 1 rainy street: Milo under awning. 2 alley: follows glow. 3 lantern found: old paper lantern. 4 glow: hum rises, rain softens, Milo smiles. 5 home: door opens, warm interior.
-SOUND-LOCK: rain bed -18dB every scene; lantern hum 220Hz sine, +3dB when lit; piano+strings 72bpm major; no dialogue, one soft meow, same take.
-WORKFLOW: Runway Gen-4/Kling 2.1, 1080p, 24fps, 5s/scene, motion 5, camera fixed per scene, neg: "extra limbs, changed fur, second cat". Topaz upscale; DaVinci teal shadows/amber highlights, LUT RainGlow; QC frame-compare vs ref, drift >5% = regenerate.
-LOOK: low-key, amber key, blue rain rim, 35mm, dolly-in, eye-level, same grade.`;
+const ENTRY = `MILO FORMULA--per scene: [MILO_DNA]+[ACTION]+[LANTERN_DNA]+[LIGHT]+[LOOK].
+MILO_DNA--paste verbatim EVERY scene: "Milo, scruffy ginger tabby, notched left-ear tip, white diamond chest, emerald eyes, frayed navy scarf wrapped 2x, wet fur." Turnaround, --cref [URL] --cw 100, seed 428910.
+LANTERN_DNA: "brass lantern, hexagonal beveled glass, warm amber orb repelling rain."
+LOOK: Laika/Pixar stop-motion 3D, 35mm anamorphic f/1.8, teal-amber; slate->70/30->amber; slow linear cam.
+CHAIN: MJ v6.1/Flux.1 --sref -> Kling 1.6 Pro I2V, CFG 0.45, motion 3/10, 5s, 24fps, start/end lock -> Topaz 4K -> DaVinci Kodak 2383.
+SCENES: 1 rainy street: shivers under awning. 2 flicker: spots glow. 3 downpour: trots through puddles. 4 touch: nose to brass, light flares. 5 glow: curled in gold dome, rain outside.
+SOUND: rain bed -20dB nonstop; 174Hz hum; piano+cello 72bpm D minor->F major; foley wet paws/brass clink.
+QC: frame-check drift>5% redo; V2V denoise 0.22 inpaint. Neg: morph, extra limbs, fast cam.`;
 
 const text = ENTRY.trim();
 if (text.length < 1 || text.length > 1000 || !text.trim()) {
